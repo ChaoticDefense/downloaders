@@ -6,7 +6,7 @@ Standalone one-shot downloader/updater scripts for third-party GitHub releases (
 
 ## Script layout and behavior (do not conflate)
 
-- `linux/dusklight-downloader.sh` — installs **next to the script itself** (follows symlinks, not the cwd). Non-interactive. Records the version in `dusklight-version.txt`, never downgrades (compares with `sort -V`), and atomically replaces the AppImage via a `.part` temp file.
+- `linux/dusklight-downloader.sh`, `linux/soh-downloader.sh` — install **next to the script itself** (follow symlinks, not the cwd). Non-interactive. Record the version in `<app>-version.txt`, never downgrade (compares with `sort -V`), and atomically replace a single fixed-name AppImage (`dusklight.appimage` / `soh.AppImage`) via a `.part` temp file. Asset selection differs: Dusklight matches the `-linux-x86_64.AppImage` suffix and parses the version from the asset name; SOH matches `.appimage` and takes the version from the release tag (SOH asset names only carry a codename).
 - `windows/2s2h-downloader.ps1`, `windows/soh-downloader.ps1` — "in-place" updaters: assume they are run **from inside the already-installed game folder**, extract to a temp dir, and copy the release **over the current directory**. Record the version in a `*-version.txt` file.
 - `windows/dusklight-downloader.ps1`, `windows/randovania-downloader.ps1` — "versioned folder" downloaders: extract into a `<name>-<version>` folder in the cwd, then interactively offer to delete old version folders. No version file.
 
